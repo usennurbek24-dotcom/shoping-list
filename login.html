@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card">
+    <h2>🛍️ Shopping List Pro</h2>
+    <p class="subtitle">Бірлескен сатып алу жүйесі</p>
+
+    {% if error %}
+        <div class="status-alert alert-danger">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+        <div class="status-alert alert-success">{{ success }}</div>
+    {% endif %}
+
+    <div class="auth-tabs">
+        <div class="form-container">
+            <form action="/login" method="POST" class="auth-form">
+                <h3>Жүйеге кіру</h3>
+                <input type="text" name="username" placeholder="Пайдаланушы аты (Логин)" required>
+                <input type="password" name="password" placeholder="Құпия сөз" required>
+                <button type="submit" class="btn btn-primary">Кіру 🚪</button>
+            </form>
+
+            <div class="divider">немесе</div>
+
+            <form action="/register" method="POST" class="auth-form">
+                <h3>Жаңа профиль ашу</h3>
+                <input type="text" name="username" placeholder="Жаңа логин атауы" required>
+                <input type="password" name="password" placeholder="Күрделі құпия сөз" required>
+                <button type="submit" class="btn btn-secondary">Тіркелу ✨</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
